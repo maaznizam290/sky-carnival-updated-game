@@ -1,0 +1,302 @@
+import {
+  WorkshopTemplateDef,
+  WorkshopTemplateId,
+  WorkshopToolType,
+} from '../../types/modes';
+
+export interface WorkshopToolMeta {
+  id: WorkshopToolType;
+  label: string;
+  shortLabel: string;
+  icon: string;
+  description: string;
+  defaultLength: number;
+  defaultHeight: number;
+  footprintRadius: number;
+  defaultColor: string;
+}
+
+export const WORKSHOP_TOOLS: WorkshopToolMeta[] = [
+  {
+    id: 'cloud_bridge',
+    label: 'Cloud Bridge',
+    shortLabel: 'Bridge',
+    icon: '🌉',
+    description: 'Walkable floating cloud-plank span to link island gaps.',
+    defaultLength: 8.5,
+    defaultHeight: 0.45,
+    footprintRadius: 2.2,
+    defaultColor: '#e0f2fe',
+  },
+  {
+    id: 'rope_ladder',
+    label: 'Rope Ladder',
+    shortLabel: 'Ladder',
+    icon: '🪜',
+    description: 'Climbable vertical rope ladder to reach tall cliffs & towers.',
+    defaultLength: 1.6,
+    defaultHeight: 6.0,
+    footprintRadius: 1.1,
+    defaultColor: '#f59e0b',
+  },
+  {
+    id: 'bounce_pad',
+    label: 'Bounce Pad',
+    shortLabel: 'Bounce',
+    icon: '🟢',
+    description: 'Directional spring pad launching players into high arcs.',
+    defaultLength: 2.8,
+    defaultHeight: 0.6,
+    footprintRadius: 1.5,
+    defaultColor: '#22c55e',
+  },
+  {
+    id: 'wooden_platform',
+    label: 'Wooden Platform',
+    shortLabel: 'Platform',
+    icon: '🪵',
+    description: 'Sturdy timber sky deck for rest stops, towers & stunt routes.',
+    defaultLength: 5.5,
+    defaultHeight: 0.7,
+    footprintRadius: 2.4,
+    defaultColor: '#d97706',
+  },
+  {
+    id: 'wooden_ramp',
+    label: 'Wooden Ramp',
+    shortLabel: 'Ramp',
+    icon: '📐',
+    description: 'Walkable sloped carnival ramp for climbing or stunt jumps.',
+    defaultLength: 6.5,
+    defaultHeight: 2.8,
+    footprintRadius: 2.1,
+    defaultColor: '#ea580c',
+  },
+  {
+    id: 'floating_tower',
+    label: 'Floating Tower',
+    shortLabel: 'Tower',
+    icon: '🗼',
+    description: 'Tall stone-and-timber lookout perch with walkable roof.',
+    defaultLength: 3.6,
+    defaultHeight: 5.2,
+    footprintRadius: 1.9,
+    defaultColor: '#6366f1',
+  },
+  {
+    id: 'wind_launcher',
+    label: 'Wind Launcher',
+    shortLabel: 'Launcher',
+    icon: '💨',
+    description: 'Turbo gust ring catapulting players across long sky gaps.',
+    defaultLength: 3.0,
+    defaultHeight: 2.4,
+    footprintRadius: 1.6,
+    defaultColor: '#06b6d4',
+  },
+  {
+    id: 'sky_zipline',
+    label: 'Sky Zipline',
+    shortLabel: 'Zipline',
+    icon: '🚡',
+    description: 'Overhead cable rail that automatically zips riders forward!',
+    defaultLength: 13.0,
+    defaultHeight: 3.2,
+    footprintRadius: 2.0,
+    defaultColor: '#ec4899',
+  },
+];
+
+export function getWorkshopToolMeta(tool: WorkshopToolType): WorkshopToolMeta {
+  return WORKSHOP_TOOLS.find((t) => t.id === tool) ?? WORKSHOP_TOOLS[0];
+}
+
+export const WORKSHOP_TEMPLATES: WorkshopTemplateDef[] = [
+  {
+    id: 'archipelago_starter',
+    name: 'Archipelago Starter',
+    subtitle: '4 Connected Sky Isles',
+    description: 'Lush multi-level islands with gaps ready for bridges, ramps, and bounce chains.',
+    accentColor: '#38bdf8',
+    skyTop: '#0284c7',
+    skyHorizon: '#bae6fd',
+    fogColor: '#cdeafe',
+    spawnPos: { x: 0, y: 0.4, z: 4 },
+    platforms: [
+      {
+        id: 'arch_home',
+        shape: 'cylinder',
+        pos: { x: 0, y: 0, z: 4 },
+        size: { x: 10.5, y: 3.5, z: 10.5 },
+        topColor: '#4ade80',
+        trimColor: '#f59e0b',
+        rockColor: '#a16207',
+      },
+      {
+        id: 'arch_north',
+        shape: 'box',
+        pos: { x: 0, y: 1.6, z: -15 },
+        size: { x: 11, y: 3.6, z: 10 },
+        topColor: '#34d399',
+        trimColor: '#38bdf8',
+        rockColor: '#92400e',
+      },
+      {
+        id: 'arch_east',
+        shape: 'cylinder',
+        pos: { x: 17, y: 3.8, z: -8 },
+        size: { x: 7.5, y: 3.2, z: 7.5 },
+        topColor: '#60a5fa',
+        trimColor: '#fde047',
+        rockColor: '#78350f',
+      },
+      {
+        id: 'arch_peak',
+        shape: 'cylinder',
+        pos: { x: -15, y: 5.5, z: -14 },
+        size: { x: 7.2, y: 3.5, z: 7.2 },
+        topColor: '#f472b6',
+        trimColor: '#fef08a',
+        rockColor: '#854d0e',
+      },
+    ],
+    starterObjects: [
+      {
+        id: 'starter_ramp_1',
+        tool: 'wooden_ramp',
+        pos: { x: 0, y: 0, z: -1.8 },
+        rotY: Math.PI,
+        scale: 1,
+        length: 6.5,
+        height: 2.4,
+      },
+    ],
+  },
+  {
+    id: 'twin_cliffs',
+    name: 'Twin Cliffs Canyon',
+    subtitle: 'High Plateau & Lookout',
+    description: 'Two towering sky cliffs divided by a dramatic cloud gorge—ideal for bridges, ladders & ziplines.',
+    accentColor: '#f97316',
+    skyTop: '#0369a1',
+    skyHorizon: '#fed7aa',
+    fogColor: '#ffedd5',
+    spawnPos: { x: -12, y: 0.4, z: 0 },
+    platforms: [
+      {
+        id: 'tc_west_low',
+        shape: 'box',
+        pos: { x: -12, y: 0, z: 0 },
+        size: { x: 13, y: 4, z: 14 },
+        topColor: '#84cc16',
+        trimColor: '#fb923c',
+        rockColor: '#7c2d12',
+      },
+      {
+        id: 'tc_west_high',
+        shape: 'box',
+        pos: { x: -12, y: 5.6, z: -12 },
+        size: { x: 11, y: 4.5, z: 9 },
+        topColor: '#facc15',
+        trimColor: '#f97316',
+        rockColor: '#78350f',
+      },
+      {
+        id: 'tc_east_cliff',
+        shape: 'box',
+        pos: { x: 13, y: 4.4, z: -6 },
+        size: { x: 13, y: 5, z: 16 },
+        topColor: '#2dd4bf',
+        trimColor: '#fbbf24',
+        rockColor: '#713f12',
+      },
+    ],
+    starterObjects: [],
+  },
+  {
+    id: 'sky_arena',
+    name: 'Stunt Sky Arena',
+    subtitle: 'Central Plaza + 4 Rings',
+    description: 'Wide circular main island framed by 4 satellite perches for stunt courses and launchers.',
+    accentColor: '#a855f7',
+    skyTop: '#4338ca',
+    skyHorizon: '#f5d0fe',
+    fogColor: '#fae8ff',
+    spawnPos: { x: 0, y: 0.4, z: 0 },
+    platforms: [
+      {
+        id: 'sa_center',
+        shape: 'cylinder',
+        pos: { x: 0, y: 0, z: 0 },
+        size: { x: 13.5, y: 4, z: 13.5 },
+        topColor: '#c084fc',
+        trimColor: '#fde047',
+        rockColor: '#581c87',
+      },
+      {
+        id: 'sa_n',
+        shape: 'cylinder',
+        pos: { x: 0, y: 2.5, z: -22 },
+        size: { x: 6.5, y: 3, z: 6.5 },
+        topColor: '#38bdf8',
+        trimColor: '#ffffff',
+        rockColor: '#4c1d95',
+      },
+      {
+        id: 'sa_s',
+        shape: 'cylinder',
+        pos: { x: 0, y: 2.5, z: 22 },
+        size: { x: 6.5, y: 3, z: 6.5 },
+        topColor: '#fb7185',
+        trimColor: '#ffffff',
+        rockColor: '#4c1d95',
+      },
+      {
+        id: 'sa_e',
+        shape: 'cylinder',
+        pos: { x: 22, y: 3.5, z: 0 },
+        size: { x: 6.5, y: 3, z: 6.5 },
+        topColor: '#34d399',
+        trimColor: '#ffffff',
+        rockColor: '#4c1d95',
+      },
+      {
+        id: 'sa_w',
+        shape: 'cylinder',
+        pos: { x: -22, y: 3.5, z: 0 },
+        size: { x: 6.5, y: 3, z: 6.5 },
+        topColor: '#fbbf24',
+        trimColor: '#ffffff',
+        rockColor: '#4c1d95',
+      },
+    ],
+    starterObjects: [],
+  },
+  {
+    id: 'empty_workshop',
+    name: 'Empty Cloud Canvas',
+    subtitle: 'Pure Blank Island',
+    description: 'One giant flat floating plateau with zero clutter—build anything from scratch!',
+    accentColor: '#10b981',
+    skyTop: '#0ea5e9',
+    skyHorizon: '#e0f2fe',
+    fogColor: '#e0f2fe',
+    spawnPos: { x: 0, y: 0.4, z: 6 },
+    platforms: [
+      {
+        id: 'empty_plateau',
+        shape: 'box',
+        pos: { x: 0, y: 0, z: 0 },
+        size: { x: 32, y: 3.8, z: 32 },
+        topColor: '#86efac',
+        trimColor: '#facc15',
+        rockColor: '#a16207',
+      },
+    ],
+    starterObjects: [],
+  },
+];
+
+export function getWorkshopTemplate(id: WorkshopTemplateId): WorkshopTemplateDef {
+  return WORKSHOP_TEMPLATES.find((t) => t.id === id) ?? WORKSHOP_TEMPLATES[0];
+}

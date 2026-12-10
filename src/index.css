@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-body);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Tactile carnival arcade button bevels (no backdrop-filter over WebGL) */
+.btn-carnival-green {
+  background: linear-gradient(180deg, #7ef244 0%, #3ec318 52%, #249b0c 100%);
+  border: 2.5px solid #165e06;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #1b6f08,
+    0 8px 18px rgba(10, 48, 8, 0.35);
+  text-shadow: 0 2px 0 rgba(14, 72, 6, 0.78);
+}
+
+.btn-carnival-green:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 #1b6f08;
+}
+
+.btn-carnival-blue {
+  background: linear-gradient(180deg, #5ed7ff 0%, #1ba1f2 55%, #0976c8 100%);
+  border: 2.5px solid #074982;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.52),
+    0 4px 0 #08518f,
+    0 7px 14px rgba(6, 40, 82, 0.3);
+  text-shadow: 0 1.5px 0 rgba(6, 52, 98, 0.78);
+}
+
+.btn-carnival-blue:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 1.5px 0 #08518f;
+}
+
+.btn-carnival-orange {
+  background: linear-gradient(180deg, #ffc740 0%, #f98212 55%, #dc5804 100%);
+  border: 2.5px solid #863203;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.52),
+    0 4px 0 #8e3604,
+    0 7px 14px rgba(84, 28, 3, 0.3);
+  text-shadow: 0 1.5px 0 rgba(108, 38, 2, 0.78);
+}
+
+.btn-carnival-orange:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 1.5px 0 #8e3604;
+}
+
+.btn-carnival-purple {
+  background: linear-gradient(180deg, #c76eff 0%, #9333ea 55%, #6e15c4 100%);
+  border: 2.5px solid #480982;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.5),
+    0 5px 0 #500c91,
+    0 8px 16px rgba(54, 6, 94, 0.34);
+  text-shadow: 0 2px 0 rgba(56, 6, 96, 0.8);
+}
+
+.btn-carnival-purple:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 2px 0 #500c91;
+}
+
+.btn-carnival-pink {
+  background: linear-gradient(180deg, #ff7eb9 0%, #ec3587 55%, #be1864 100%);
+  border: 2.5px solid #7a0c3e;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.5),
+    0 4px 0 #881048,
+    0 7px 14px rgba(96, 10, 48, 0.32);
+  text-shadow: 0 1.5px 0 rgba(100, 10, 50, 0.8);
+}
+
+.btn-carnival-pink:active {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 1.5px 0 #881048;
+}
+
+.carnival-panel {
+  background: linear-gradient(180deg, #fffaf0 0%, #ffefc9 100%);
+  border: 4px solid #c26f2b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px rgba(10, 26, 56, 0.42);
+}
+
+.carnival-banner-red {
+  background: linear-gradient(180deg, #ff5d5d 0%, #e02424 55%, #b51212 100%);
+  border: 2.5px solid #720909;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 210, 210, 0.55),
+    0 4px 10px rgba(80, 6, 6, 0.35);
+  text-shadow: 0 2px 0 rgba(90, 8, 8, 0.85);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
